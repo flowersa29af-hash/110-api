@@ -31,16 +31,20 @@ coupons = [
   {"_id": 3, "code": "VIP50", "discount": 50}
 ]
 
-# GET http://127.0.0.1:5000/coupons
-@app.get('/coupons')
+# GET http://127.0.0.1:5000/api/coupons
+@app.get("/api/coupons")
 def function_get_coupons():
     return jsonify(coupons)
 
 
 # GET http://127.0.0.1:5000/api/coupons/count
-@app.get("/coupons/count")
+@app.get("/api/coupons/count")
 def function_get_coupons_count():
     return jsonify(len(coupons))
+
+def add_one(num):
+    return num + 1
+print(add_one(5))   
 
 
 
