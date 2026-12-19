@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Home | 110 API{% endblock %}
+
+{% block content %}
+<h1>Welcome to the 110 API</h1>
+<p>A Flask project showing a RESTful API, template rendering, and database storage.</p>
+
+<h2>Cohort 72 Students ({{ students|length }})</h2>
+<ul>
+    {% for student in students %}
+        <li><a href="{{ url_for('say_hi_to_student', student_name=student) }}">{{ student }}</a></li>
+    {% endfor %}
+</ul>
+
+<h2>API Endpoints</h2>
+<table>
+    <tr><th>Method</th><th>URL</th><th>Description</th></tr>
+    <tr><td>GET</td><td>/api/coupons</td><td>List all coupons</td></tr>
+    <tr><td>GET</td><td>/api/coupons/count</td><td>Number of coupons</td></tr>
+    <tr><td>GET</td><td>/api/coupons/&lt;id&gt;</td><td>Get one coupon</td></tr>
+    <tr><td>POST</td><td>/api/coupons</td><td>Create a coupon</td></tr>
+    <tr><td>PUT</td><td>/api/coupons/&lt;id&gt;</td><td>Update a coupon</td></tr>
+    <tr><td>DELETE</td><td>/api/coupons/&lt;id&gt;</td><td>Delete a coupon</td></tr>
+</table>
+{% endblock %}
