@@ -237,6 +237,9 @@ def get_coupons_count():
 def create_coupon_final():
     new_coupon = request.get_json()
     print(new_coupon)
+    # validate: code and discount are required
+    if not new_coupon or "code" not in new_coupon or "discount" not in new_coupon:
+        return jsonify({"error": "code and discount are required"}), 400  # 400 Bad Request
     new_coupon["_id"] = coupons[-1]["_id"]+1 #creating _id key and its value
     coupons.append(new_coupon)
     return jsonify({
@@ -261,6 +264,9 @@ def get_coupon_by_id_final(coupon_id):
 @app.put("/api/coupons/<int:coupon_id>")
 def update_coupon_by_id(coupon_id):
     updated_coupon = request.get_json()
+    # validate: code and discount are required
+    if not updated_coupon or "code" not in updated_coupon or "discount" not in updated_coupon:
+        return jsonify({"error": "code and discount are required"}), 400  # 400 Bad Request
     for coupon in coupons:
         if coupon["_id"] == coupon_id:
             # update the coupon
